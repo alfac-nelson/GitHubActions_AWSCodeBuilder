@@ -2,7 +2,15 @@ name: Hello World
 on: [push]
 jobs:
   Hello-World-Job:
-    runs-on:
-      - codebuild-alfac-github-ci-runner-${{ github.run_id }}-${{ github.run_attempt }}
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
     steps:
-      - run: echo "Hello World!"
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Trigger CodeBuild
+        uses: aws-actions/codebuild-run-build@v2
+        with:
+          project-name: github_codebuilder
+          region: us-east-1
