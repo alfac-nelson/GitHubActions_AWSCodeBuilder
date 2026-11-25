@@ -1,6 +1,17 @@
 version: 0.2
 
 phases:
+  pre_build:
+    commands:
+      - echo "Starting build..."
   build:
     commands:
-      - echo "Hello World"
+      - echo "Hello World!"
+  post_build:
+    commands:
+      - echo "Build complete"
+
+artifacts:
+  files:
+    - '**/*'
+  discard-paths: yes
