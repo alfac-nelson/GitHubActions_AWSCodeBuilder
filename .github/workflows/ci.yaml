@@ -10,3 +10,8 @@ jobs:
       # Example: Replace with your language's build/test commands
       - name: Check files
         run: ls -la
+
+      - name: Verify AWS CodeBuild runner
+        run: |
+          echo "Running inside AWS CodeBuild!"
+          aws sts get-caller-identity
