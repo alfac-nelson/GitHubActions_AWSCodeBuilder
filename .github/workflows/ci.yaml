@@ -16,14 +16,9 @@ jobs:
           echo "Running inside AWS CodeBuild!"
           aws sts get-caller-identity
 
-      - name: Verify self-hosted machine
+      - name: Simulate a long build
         run: |
-          hostname
-          whoami
-
-      # - name: Simulate a long build
-      #   run: |
-      #     for i in {1..12}; do
-      #       echo "Step $i/12: Running on CodeBuild runner..."
-      #       sleep 5
-      #     done
+          for i in {1..12}; do
+            echo "Step $i/12: Running on CodeBuild runner..."
+            sleep 5
+          done
