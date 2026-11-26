@@ -36,19 +36,19 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Install / Update AWS CLI v2
-        run: |
-          ARCH=$(uname -m)
-          AWS_CLI_URL=$(printf '%s%s%s' 'https://amazonaws.com' "$ARCH" '.zip')
-          curl -fSL "$AWS_CLI_URL" -o "awscliv2.zip"
-          unzip -q awscliv2.zip
-          sudo ./aws/install --update
-          rm -rf awscliv2.zip aws
-          aws --version
-
-      # - name: Simulate a long build
+      # - name: Install / Update AWS CLI v2
       #   run: |
-      #     for i in {1..12}; do
-      #       echo "Step $i/12: Running on CodeBuild runner..."
-      #       sleep 5
-      #     done
+      #     ARCH=$(uname -m)
+      #     AWS_CLI_URL=$(printf '%s%s%s' 'https://amazonaws.com' "$ARCH" '.zip')
+      #     curl -fSL "$AWS_CLI_URL" -o "awscliv2.zip"
+      #     unzip -q awscliv2.zip
+      #     sudo ./aws/install --update
+      #     rm -rf awscliv2.zip aws
+      #     aws --version
+
+      - name: Simulate a long build
+        run: |
+          for i in {1..12}; do
+            echo "Step $i/12: Running on CodeBuild runner..."
+            sleep 5
+          done
