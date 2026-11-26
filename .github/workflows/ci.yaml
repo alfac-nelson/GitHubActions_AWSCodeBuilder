@@ -36,15 +36,20 @@ jobs:
         with:
           node-version: '22'
 
-      # - name: Install / Update AWS CLI v2
-      #   run: |
-      #     ARCH=$(uname -m)
-      #     AWS_CLI_URL=$(printf '%s%s%s' 'https://amazonaws.com' "$ARCH" '.zip')
-      #     curl -fSL "$AWS_CLI_URL" -o "awscliv2.zip"
-      #     unzip -q awscliv2.zip
-      #     sudo ./aws/install --update
-      #     rm -rf awscliv2.zip aws
-      #     aws --version
+      - name: Install & Start Docker
+        run: |
+          if ! command -v docker &> /dev/null; then
+            if command -v dnf &> /dev/null; then
+              sudo dnf install -y docker
+            elif command -v yum &> /dev/null; then
+              sudo yum install -y docker
+            elif command -v apt-get &> /dev/null; then
+              sudo apt-get install -y docker.io
+            fi
+          fi
+          sudo systemctl start docker || sudo service docker start || true
+          sudo usermod -aG docker $USER || true
+          docker --version
 
       - name: Simulate a long build
         run: |
