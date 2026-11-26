@@ -10,11 +10,7 @@ jobs:
       # Example: Replace with your language's build/test commands
       - name: Check files
         run: ls -la
-
-      - name: Update Ubuntu packages
-        run: |
-          sudo apt-get update -y
-
+      
       - name: Install / Update AWS CLI v2
         run: |
           curl "https://amazonaws.com" -o "awscliv2.zip"
