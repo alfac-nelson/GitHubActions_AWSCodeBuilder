@@ -26,10 +26,10 @@ jobs:
       #       sudo yum install -y unzip
       #     fi
 
-      # - name: Verify AWS CodeBuild runner
-      #   run: |
-      #     echo "Running inside AWS CodeBuild!"
-      #     aws sts get-caller-identity
+      - name: Verify AWS CodeBuild runner
+        run: |
+          echo "Running inside AWS CodeBuild!"
+          aws sts get-caller-identity
 
       # - name: Install Node.js 22 #
       #   uses: actions/setup-node@v4
