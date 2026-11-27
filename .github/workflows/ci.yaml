@@ -5,26 +5,26 @@ jobs:
     runs-on:
       - codebuild-alfac-github-ci-runner-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
-      - run: echo "Hello World"
+      - run: echo "CodeBuild Runner"
       
       # Example: Replace with your language's build/test commands
       - name: Check files
         run: ls -la
       
-      - name: Check OS & Update system packages
-        run: |
-          cat /etc/os-release
-          if command -v apt-get &> /dev/null; then
-            sudo apt-get update -y
-            sudo DEBIAN_FRONTEND=noninteractive apt-get upgrade -y
-            sudo apt-get install -y curl unzip
-          elif command -v dnf &> /dev/null; then
-            sudo dnf update -y
-            sudo dnf install -y unzip
-          elif command -v yum &> /dev/null; then
-            sudo yum update -y
-            sudo yum install -y unzip
-          fi
+      # - name: Check OS & Update system packages
+      #   run: |
+      #     cat /etc/os-release
+      #     if command -v apt-get &> /dev/null; then
+      #       sudo apt-get update -y
+      #       sudo DEBIAN_FRONTEND=noninteractive apt-get upgrade -y
+      #       sudo apt-get install -y curl unzip
+      #     elif command -v dnf &> /dev/null; then
+      #       sudo dnf update -y
+      #       sudo dnf install -y unzip
+      #     elif command -v yum &> /dev/null; then
+      #       sudo yum update -y
+      #       sudo yum install -y unzip
+      #     fi
 
       # - name: Verify AWS CodeBuild runner
       #   run: |
