@@ -5,7 +5,7 @@ This Terraform configuration creates an AWS CodeBuild project that acts as a sel
 ## Important: Dual Environment Setup
 
 This Terraform creates **NEW resources** with a `-terraform` suffix. The existing `alfac-github-ci-runner` project remains untouched.
-
+#
 **Two Environments:**
 1. **Existing** (`alfac-github-ci-runner`) - Manually created in the console
 2. **Terraform** (`alfac-github-ci-runner-terraform`) - IaC-managed, new resources
