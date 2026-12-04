@@ -1,0 +1,29 @@
+# Terraform state and plans
+*.tfstate
+*.tfstate.*
+*.tfplan
+terraform.tfplan
+crash.log
+crash.*.log
+
+# Variable files (keep the example)
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+
+# Provider cache and lock file
+.terraform/
+.terraform.lock.hcl
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+~$*
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Sensitive outputs
+credentials.txt
+secrets.txt
