@@ -31,7 +31,7 @@ variable "build_timeout_minutes" {
 variable "queued_timeout_minutes" {
   description = "Queued timeout in minutes"
   type        = number
-  default     = 480
+  default     = 15
 }
 
 variable "compute_type" {
