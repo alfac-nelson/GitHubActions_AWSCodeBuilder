@@ -34,16 +34,15 @@ data "aws_iam_policy_document" "codebuild_base" {
   }
 
   statement {
-    sid    = "CodePipelineS3"
+    sid    = "GitHubConnection"
     effect = "Allow"
     actions = [
-      "s3:PutObject",
-      "s3:GetObject",
-      "s3:GetObjectVersion",
-      "s3:GetBucketAcl",
-      "s3:GetBucketLocation",
+      "codeconnections:GetConnectionToken",
+      "codeconnections:GetConnection",
+      "codestar-connections:GetConnectionToken",
+      "codestar-connections:GetConnection",
     ]
-    resources = ["arn:aws:s3:::codepipeline-${var.region}-*"]
+    resources = [aws_codeconnections_connection.github.arn]
   }
 
   statement {

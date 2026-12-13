@@ -4,24 +4,29 @@ variable "region" {
   default     = "us-east-1"
 }
 
-variable "aws_profile" {
-  description = "AWS CLI profile to use"
-  type        = string
-  default     = "aflac"
-}
+# variable "aws_profile" {
+#   description = "AWS CLI profile to use"
+#   type        = string
+#   default     = "alfac"
+# }
 
 variable "project_name" {
   description = "Name of the CodeBuild project"
   type        = string
-  default     = "alfac-github-ci-runner-terraform"
+  default     = "aflac-github-ci-runner-terraform-test"
 }
 
 variable "github_repo_url" {
   description = "GitHub repository CodeBuild builds from"
   type        = string
-  default     = "https://github.com/alfac-nelson/github_codebuilder.git"
+  default     = "https://github.com/devanandts-299502/aflac-codebuild-test.git"
 }
 
+variable "github_connection_name" {
+  description = "Name of the CodeConnections GitHub connection"
+  type        = string
+  default     = "aflac-github-connection"
+}
 variable "build_timeout_minutes" {
   description = "Build timeout in minutes"
   type        = number
