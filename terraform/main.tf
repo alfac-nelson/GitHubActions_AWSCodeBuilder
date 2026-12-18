@@ -12,7 +12,7 @@ resource "terraform_data" "wait_for_github_connection" {
 
   provisioner "local-exec" {
     interpreter = ["PowerShell", "-NoProfile", "-Command"]
-    command     = "$arn = '${aws_codeconnections_connection.github.arn}'; $deadline = (Get-Date).AddMinutes(20); do { $status = aws codeconnections get-connection --connection-arn $arn --region ${var.region} --query 'Connection.ConnectionStatus' --output text; if ($status -eq 'AVAILABLE') { exit 0 }; Write-Host ('Connection status: ' + $status + '. Approve it in the CodeBuild console (Developer Tools > Settings > Connections > ${var.github_connection_name} > Update pending connection).'); Start-Sleep -Seconds 20 } while ((Get-Date) -lt $deadline); Write-Error 'Connection was not approved within 20 minutes. Approve it and run terraform apply again.'; exit 1"
+    command     = "$arn = '${aws_codeconnections_connection.github.arn}'; $deadline = (Get-Date).AddMinutes(20); do { $status = aws codeconnections get-connection --connection-arn $arn --region ${var.region} --profile ${var.aws_profile} --query 'Connection.ConnectionStatus' --output text; if ($status -eq 'AVAILABLE') { exit 0 }; Write-Host ('Connection status: ' + $status + '. Approve it in the CodeBuild console (Developer Tools > Settings > Connections > ${var.github_connection_name} > Update pending connection).'); Start-Sleep -Seconds 20 } while ((Get-Date) -lt $deadline); Write-Error 'Connection was not approved within 20 minutes. Approve it and run terraform apply again.'; exit 1"
   }
 }
 

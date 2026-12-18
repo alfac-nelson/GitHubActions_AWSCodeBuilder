@@ -4,11 +4,11 @@ variable "region" {
   default     = "us-east-1"
 }
 
-# variable "aws_profile" {
-#   description = "AWS CLI profile to use"
-#   type        = string
-#   default     = "alfac"
-# }
+variable "aws_profile" {
+  description = "AWS CLI profile to use"
+  type        = string
+  default     = "aflac"
+}
 
 variable "project_name" {
   description = "Name of the CodeBuild project"
@@ -19,7 +19,7 @@ variable "project_name" {
 variable "github_repo_url" {
   description = "GitHub repository CodeBuild builds from"
   type        = string
-  default     = "https://github.com/devanandts-299502/aflac-codebuild-test.git"
+  default     = "https://github.com/alfac-nelson/github_codebuilder.git"
 }
 
 variable "github_connection_name" {
