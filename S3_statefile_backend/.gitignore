@@ -1,0 +1,24 @@
+# Terraform working directory: provider binaries (can exceed GitHub's 100 MB limit)
+.terraform/
+*.exe
+
+# State files: contain sensitive values, never commit
+*.tfstate
+*.tfstate.*
+
+# Plans and local config with real values
+*.tfplan
+tfplan
+backend.hcl
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

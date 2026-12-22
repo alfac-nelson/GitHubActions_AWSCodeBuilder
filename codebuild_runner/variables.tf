@@ -19,7 +19,7 @@ variable "project_name" {
 variable "github_repo_url" {
   description = "GitHub repository CodeBuild builds from"
   type        = string
-  default     = "https://github.com/alfac-nelson/github_codebuilder.git"
+  default     = "https://github.com/devanandts-299502/aflac-bedrock-claude.git"
 }
 
 variable "github_connection_name" {
@@ -49,4 +49,28 @@ variable "image" {
   description = "CodeBuild container image"
   type        = string
   default     = "aws/codebuild/amazonlinux-x86_64-standard:6.0"
+}
+
+variable "concurrent_build_limit" {
+  description = "Maximum number of builds this project can run at once (must not exceed the account quota)"
+  type        = number
+  default     = 5
+}
+
+variable "state_bucket_name" {
+  description = "S3 bucket that holds the Terraform state of the projects this runner builds"
+  type        = string
+  default     = "aflac-state-bucket"
+}
+
+variable "state_key_prefix" {
+  description = "Key prefix of the Terraform state objects the runner may read and write"
+  type        = string
+  default     = "aflac/"
+}
+
+variable "state_kms_key_arn" {
+  description = "ARN of the KMS key that encrypts the state bucket"
+  type        = string
+  default     = "arn:aws:kms:us-east-1:834829128384:key/8f7d1367-ac44-4f1e-9616-5619bd27d757"
 }

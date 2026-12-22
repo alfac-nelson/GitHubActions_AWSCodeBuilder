@@ -1,0 +1,9 @@
+# Used by the main Terraform project after the bootstrap has run.
+# Copy to backend.hcl and fill in the values from the bootstrap outputs.
+
+bucket       = "<state-bucket-from-output>"
+key          = "<state-key-prefix>terraform.tfstate"
+region       = "<state-region-from-output>"
+encrypt      = true
+kms_key_id   = "<state-kms-key-arn-from-output>"
+use_lockfile = true

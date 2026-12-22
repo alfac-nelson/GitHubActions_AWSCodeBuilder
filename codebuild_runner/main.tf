@@ -22,6 +22,8 @@ resource "aws_codebuild_project" "github_ci_runner" {
   build_timeout  = var.build_timeout_minutes
   queued_timeout = var.queued_timeout_minutes
 
+  concurrent_build_limit = var.concurrent_build_limit
+
   source {
     type            = "GITHUB"
     location        = var.github_repo_url
